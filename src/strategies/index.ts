@@ -1,4 +1,4 @@
-import { BaseStrategy, MarketData, TradeSignal } from './types';
+import { BaseStrategy, MarketData, TradeSignal } from './types.js';
 
 /**
  * Strategy 1: CEX Convergence

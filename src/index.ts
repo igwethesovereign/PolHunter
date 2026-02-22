@@ -1,10 +1,10 @@
 import axios from 'axios';
 import * as dotenv from 'dotenv';
 import { ClobClient } from '@polymarket/clob-client';
-import { CexConvergenceStrategy, MarketMakingStrategy } from './strategies';
-import { NewsVelocityStrategy } from './strategies/NewsVelocity';
-import { DryRunEngine } from './modes/DryRun';
-import { NewsScraper } from './utils/NewsScraper';
+import { CexConvergenceStrategy, MarketMakingStrategy } from './strategies/index.js';
+import { NewsVelocityStrategy } from './strategies/NewsVelocity.js';
+import { DryRunEngine } from './modes/DryRun.js';
+import { NewsScraper } from './utils/NewsScraper.js';
 
 dotenv.config();
 
@@ -101,8 +101,8 @@ async function pollMarkets() {
         }
 
         // 3. Scan for Market Making spreads
-        const sampling = await clobClient.getMarkets();
-        const activeMarkets = sampling.slice(0, 5); 
+        const sampling: any = await clobClient.getMarkets();
+        const activeMarkets = Array.isArray(sampling) ? sampling.slice(0, 5) : (sampling.data ? sampling.data.slice(0, 5) : []); 
 
         for (const market of activeMarkets) {
             const price = await clobClient.getMidpoint(market.condition_id);
@@ -127,6 +127,6 @@ async function pollMarkets() {
 }
 
 // Start
-console.log("🚀 Polymarket Bot starting in DRY RUN mode...");
+console.log("🚀 PolHunter starting in DRY RUN mode...");
 pollMarkets();
 setInterval(pollMarkets, 60000); 

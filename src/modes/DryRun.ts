@@ -1,4 +1,4 @@
-import { TradeSignal } from '../strategies/types';
+import { TradeSignal } from '../strategies/types.js';
 
 export class DryRunEngine {
     private balance: number = 1000; // Simulated $1000 USDC
